@@ -1,6 +1,6 @@
 # Lumiduo
 
-Jeu de plateforme coopératif pour deux personnes, en français. Moka et Néa traversent quatre mondes, avec 20 parcours, un refuge et une étoile facultative par niveau. Décors et personnages originaux, mélodie et effets synthétisés avec Web Audio, polices locales Nunito et Jersey 10 (OFL), icônes Lucide.
+Jeu de plateforme coopératif pour deux personnes, en français. Dakiii et Stella traversent quatre mondes, avec 20 parcours, un refuge et une étoile facultative par niveau. Décors et personnages originaux, mélodie et effets synthétisés avec Web Audio, polices locales Nunito et Jersey 10 (OFL), icônes Lucide.
 
 ## Lancement
 
@@ -37,7 +37,7 @@ Vite intègre ces deux valeurs publiques au site compilé. Ne jamais utiliser de
 
 ### Salons et sauvegarde
 
-L’hôte crée un code aléatoire de six caractères. Le premier appareil qui rejoint avec ce code réserve la seconde place. Chaque navigateur conserve son secret de 256 bits dans son stockage local. Partager le lien uniquement avec le partenaire souhaité. Pour reprendre, saisir le code ou suivre à nouveau le lien depuis le même profil de navigateur. Effacer les données du site ou quitter la navigation privée fait perdre la place. En cas de changement d’appareil, créer un autre salon. La progression appartient au salon.
+Cliquer sur Dakiii (renard orange) ou Stella (lapin violet) crée directement un salon. Utiliser **Copier le lien** et l’envoyer à son partenaire. Le lien attribue automatiquement le personnage libre. L’option **J’ai un code** reste disponible en secours. Le premier appareil à ouvrir l’invitation réserve la seconde place. Chaque navigateur conserve son secret de 256 bits dans son stockage local. Partager le lien uniquement avec le partenaire souhaité. Pour reprendre, suivre à nouveau le lien depuis le même profil de navigateur ou utiliser **Reprendre la dernière partie**. Effacer les données du site ou quitter la navigation privée fait perdre la place. En cas de changement d’appareil, créer un autre salon. La progression appartient au salon.
 
 Les tables `lumiduo_rooms` et `lumiduo_scores` ont RLS activée et aucun droit de lecture ou écriture directe pour les clients. Deux fonctions SQL à chemin de recherche fixe contrôlent les accès. La réservation de la seconde place verrouille la ligne du salon. Seul l’hôte peut enregistrer un niveau débloqué, une victoire, le meilleur temps et l’étoile. Les secrets sont hachés côté base. Les messages Broadcast et Presence utilisent un canal public à identifiant UUID imprévisible communiqué aux membres par la fonction d’entrée. Ce modèle est adapté à deux joueurs de confiance. Il ne garantit ni chiffrement de bout en bout, ni protection contre la triche ou les abus à grande échelle.
 
@@ -62,7 +62,7 @@ L’hôte simule les collisions à 60 pas par seconde. Le partenaire envoie ses 
 
 - Tenir la plaque jusqu’au passage du partenaire. Une fois la porte franchie, elle reste ouverte.
 - Sauter près de son partenaire pour se propulser. Pour une étoile, sauter ensemble juste dessous à moins de 0,32 seconde d’écart.
-- Activer les deux leviers avec F dans un intervalle d’une seconde. Sur les ponts, Moka utilise les marches orange et Néa les violettes. Dans les passages sombres, rester près de la lanterne de Moka.
+- Activer les deux leviers avec F dans un intervalle d’une seconde. Sur les ponts, Dakiii utilise les marches orange et Stella les violettes. Dans les passages sombres, rester près de la lanterne de Dakiii.
 - Pour porter un coffre, se placer de part et d’autre, appuyer chacun sur F puis marcher à droite ensemble.
 - Monter à deux dans la nacelle. Pour la balance, monter d’abord à droite puis à gauche. Pour le lien élastique, tenir les deux repères ensemble.
 - Le portail ne valide le niveau que lorsque les deux personnages sont arrivés. La carte permet de rejouer pour améliorer le temps ou compléter les étoiles.

@@ -57,7 +57,7 @@ export const hints: Record<Kind, string> = {
   boost: 'Saute près de ton duo pour atteindre le bouton en hauteur.',
   lever: 'Chacun à un levier, appuyez sur F à moins d’une seconde d’écart.',
   color: 'Suivez chacun vos plateformes et rejoignez les deux cristaux.',
-  light: 'Moka éclaire le pont de Néa. Traversez côte à côte.',
+  light: 'Dakiii éclaire le pont de Stella. Traversez côte à côte.',
   carry:
     'Placez-vous de part et d’autre du coffre, puis F à deux pour le porter.',
   scale: 'Montez à deux sur les plateaux, celui de droite en premier.',

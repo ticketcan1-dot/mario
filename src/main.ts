@@ -1,3 +1,5 @@
+import { inviteLink } from './duo'
+import { art } from './ui/art'
 import './ui/style.css'
 import { home, el, toast, modal, dialog, btn, icon, icons } from './ui/home'
 import { controls } from './ui/input'
@@ -15,7 +17,7 @@ import {
 import { note } from './ui/sound'
 const fmt = (n: number) =>
   Math.floor(n / 60) + ':' + String(Math.floor(n % 60)).padStart(2, '0')
-home(async (code, name, skin) => {
+home(async (code, skin) => {
   const pin = code || randomCode()
   let peer = '',
     remote = input(),
@@ -43,11 +45,10 @@ home(async (code, name, skin) => {
       if (msg.unlocked) room.unlocked = msg.unlocked
     }
   }
-  const { room, send, save } = await enter(
+  const { room, name, partner, send, save } = await enter(
     pin,
     !code,
     skin,
-    name,
     receive,
     (n) => {
       peer = n
@@ -56,10 +57,14 @@ home(async (code, name, skin) => {
   )
   const { host, avatar } = room,
     me = host ? 0 : 1
-  localStorage.setItem('nickname', name)
-  const url = new URL(location.href)
-  url.search = '?salon=' + pin
-  history.replaceState({}, '', url)
+  const storage = online ? localStorage : sessionStorage
+  storage.setItem('lastSalon', pin)
+  const portable = location.protocol === 'file:'
+  const link = inviteLink(
+    portable ? 'https://lumiduo.vercel.app/' : location.href,
+    pin,
+  )
+  if (!portable) history.replaceState({}, '', link)
   const [{ default: Phaser }, { Valley }] = await Promise.all([
     import('phaser'),
     import('./scenes/Valley'),
@@ -73,19 +78,25 @@ home(async (code, name, skin) => {
   el('home').hidden = true
   el('play').hidden = false
   el('hud').innerHTML =
-    `<div class="chip" id="clock"></div><div class="chip" id="partner"></div><button class="chip" id="invite">${pin}${icon('copy')}</button>
+    `<div class="chip" id="clock"></div><div class="chip" id="partner"></div><button class="chip" id="invite" title="Copier le lien" aria-label="Copier le lien">${icon('copy')}<span>Copier le lien</span></button>
  ${btn('map', 'Carte des mondes', 'map') + btn('restart', 'Recommencer', 'rotate-ccw') + btn('emote', 'Émotes (E)', 'smile') + btn('leave', 'Quitter le salon', 'log-out')}
- <div id="hint"></div><div id="wait"><h2>En attente du duo…</h2><p>${online ? 'Partage ce code ou le lien de la partie.' : 'Ouvre le lien dans un deuxième onglet de ce navigateur.'}</p><strong>${pin}</strong><button class="primary" id="copy">${icon('copy')}Copier le lien</button></div><div id="result" hidden></div>`
+ <div id="hint"></div><div id="wait">
+ <div class="waiting-pair"><img src="${art[avatar ^ me]}" alt="${name}"><img src="/coeur.svg" alt=""><img src="${art[1 - (avatar ^ me)]}" alt="${partner}"></div>
+ <h2>En attente de ${partner}…</h2>
+ <p>${online ? 'Envoie ce lien à ' + partner + ' pour jouer ensemble.' : 'Ouvre le lien dans un deuxième onglet de ce navigateur.'}</p>
+ <button class="primary" id="copy">${icon('copy')}Copier le lien</button>
+ <small>Code du salon <strong>${pin}</strong></small>
+ </div><div id="result" hidden></div>`
   el('invite').onclick = el('copy').onclick = async () => {
     try {
-      await navigator.clipboard.writeText(url.href)
+      await navigator.clipboard.writeText(link)
       toast('Lien copié !')
     } catch {
-      prompt('Lien à partager', url.href)
+      prompt('Lien à partager', link)
     }
   }
   el('leave').onclick = () => {
-    location.href = location.pathname
+    location.replace(location.href.split('?')[0])
   }
   const read = controls(() => close(s.players[0], s.players[1]))
   function map() {

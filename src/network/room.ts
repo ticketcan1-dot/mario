@@ -1,3 +1,4 @@
+import { identities } from '../duo'
 import { createClient } from '@supabase/supabase-js'
 import type { State, Input } from '../scenes/physics'
 const url = import.meta.env.VITE_SUPABASE_URL,
@@ -46,7 +47,6 @@ export async function enter(
   pin: string,
   creating: boolean,
   skin: number,
-  name: string,
   receive: (packet: Packet) => void,
   status: (partner: string) => void,
 ) {
@@ -88,6 +88,8 @@ export async function enter(
   storage.setItem(id, secret)
   const host = room.host,
     topic = 'lumiduo:' + room.topic
+  // Le serveur fixe le rôle, y compris au retour avec un ancien lien.
+  const { name, partner } = identities(room.avatar, host)
   const presence = { host, name }
   let last = 0,
     peer = '',
@@ -106,7 +108,7 @@ export async function enter(
       update('')
       return
     }
-    if (p.name) update(String(p.name).slice(0, 14))
+    update(partner)
     receive(p)
   }
   const bc = db ? null : new BroadcastChannel(topic)
@@ -124,7 +126,7 @@ export async function enter(
         const other =
           channel.presenceState<typeof presence>()[host ? 'guest' : 'host']?.[0]
         if (!other) update('')
-        else if (Date.now() - last < 4000) update(other.name)
+        else if (Date.now() - last < 4000) update(partner)
       })
       .subscribe(async (state) => {
         connected = state === 'SUBSCRIBED'
@@ -170,6 +172,8 @@ export async function enter(
   }
   return {
     room,
+    name,
+    partner,
     send,
     save,
     close() {
