@@ -1,0 +1,6 @@
+{
+  "title": "La voie lactée",
+  "world": 3,
+  "route": ["color", "light", "lift", "plate", "scale", "lever"],
+  "star": 4473
+}

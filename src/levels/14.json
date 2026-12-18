@@ -1,0 +1,6 @@
+{
+  "title": "Poste céleste",
+  "world": 2,
+  "route": ["carry", "scale", "light"],
+  "star": 2271
+}

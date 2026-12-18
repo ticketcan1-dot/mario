@@ -1,0 +1,6 @@
+{
+  "title": "Les deux gardiens",
+  "world": 3,
+  "route": ["lever", "scale", "plate", "carry"],
+  "star": 2993
+}

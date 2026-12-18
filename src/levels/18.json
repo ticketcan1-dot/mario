@@ -1,0 +1,6 @@
+{
+  "title": "Le grand carillon",
+  "world": 3,
+  "route": ["lift", "lever", "scale", "bond", "carry"],
+  "star": 3715
+}

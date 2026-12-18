@@ -1,0 +1,6 @@
+{
+  "title": "La faille bleue",
+  "world": 1,
+  "route": ["light", "color", "plate", "lever"],
+  "star": 2993
+}

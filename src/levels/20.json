@@ -1,0 +1,16 @@
+{
+  "title": "Nos constellations",
+  "world": 3,
+  "route": [
+    "plate",
+    "boost",
+    "color",
+    "light",
+    "carry",
+    "scale",
+    "lift",
+    "bond",
+    "lever"
+  ],
+  "star": 6711
+}
